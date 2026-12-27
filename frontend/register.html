@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - FlipPlay</title>
+  </head>
+  <link rel="stylesheet" href="styles.css" />
+  <body class="auth-page">
+    <main>
+      <h1>Register Akun FlipPlay</h1>
+      <p>
+        <a href="index.html">Kembali ke Katalog</a> |
+        <a href="login.html">Sudah punya akun? Login</a>
+      </p>
+
+      <form id="register-form">
+        <div>
+          <label for="name">Nama</label><br />
+          <input id="name" name="name" type="text" required />
+          <small id="error-name"></small>
+        </div>
+        <div>
+          <label for="email">Email</label><br />
+          <input id="email" name="email" type="email" required />
+          <small id="error-email"></small>
+        </div>
+        <div>
+          <label for="password">Password</label><br />
+          <input id="password" name="password" type="password" required />
+          <small id="error-password"></small>
+        </div>
+        <p id="register-status"></p>
+        <button id="register-btn" type="submit">Daftar</button>
+      </form>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+      const registerForm = document.querySelector("#register-form");
+      const registerBtn = document.querySelector("#register-btn");
+      const registerStatus = document.querySelector("#register-status");
+
+      function clearRegisterErrors() {
+        ["name", "email", "password"].forEach((field) => {
+          const el = document.querySelector(`#error-${field}`);
+          if (el) el.textContent = "";
+        });
+        registerStatus.textContent = "";
+      }
+
+      registerForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        clearRegisterErrors();
+
+        registerBtn.disabled = true;
+        registerBtn.textContent = "Mendaftar...";
+        registerStatus.textContent = "Membuat akun...";
+
+        const name = registerForm.name.value.trim();
+        const email = registerForm.email.value.trim();
+        const password = registerForm.password.value;
+
+        try {
+          await registerUser(name, email, password);
+          registerStatus.textContent =
+            "Registrasi berhasil (role: user). Silakan login.";
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 900);
+        } catch (err) {
+          if (err.status === 422 && err.body?.errors) {
+            Object.entries(err.body.errors).forEach(([field, msgs]) => {
+              const el = document.querySelector(`#error-${field}`);
+              if (el) el.textContent = msgs[0];
+            });
+            registerStatus.textContent = "Data registrasi belum valid.";
+          } else {
+            registerStatus.textContent = err.message || "Registrasi gagal.";
+          }
+        } finally {
+          registerBtn.disabled = false;
+          registerBtn.textContent = "Daftar";
+        }
+      });
+    </script>
+  </body>
+</html>

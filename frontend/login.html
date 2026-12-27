@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - FlipPlay</title>
+  </head>
+  <link rel="stylesheet" href="styles.css" />
+  <body class="auth-page">
+    <main>
+      <h1>Login FlipPlay</h1>
+      <p>
+        <a href="index.html">Kembali ke Katalog</a> |
+        <a href="register.html">Daftar Akun</a>
+      </p>
+
+      <form id="login-form">
+        <div>
+          <label for="email">Email</label><br />
+          <input id="email" name="email" type="email" required />
+          <small id="error-email"></small>
+        </div>
+        <div>
+          <label for="password">Password</label><br />
+          <input id="password" name="password" type="password" required />
+          <small id="error-password"></small>
+        </div>
+        <p id="login-status"></p>
+        <button id="login-btn" type="submit">Masuk</button>
+      </form>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script>
+      const loginForm = document.querySelector("#login-form");
+      const loginBtn = document.querySelector("#login-btn");
+      const loginStatus = document.querySelector("#login-status");
+
+      function clearLoginErrors() {
+        ["email", "password"].forEach((field) => {
+          const el = document.querySelector(`#error-${field}`);
+          if (el) el.textContent = "";
+        });
+        loginStatus.textContent = "";
+      }
+
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        clearLoginErrors();
+
+        loginBtn.disabled = true;
+        loginBtn.textContent = "Memproses...";
+        loginStatus.textContent = "Sedang masuk...";
+
+        const email = loginForm.email.value.trim();
+        const password = loginForm.password.value;
+
+        try {
+          const result = await loginUser(email, password);
+          loginStatus.textContent = "Login berhasil, mengalihkan...";
+          if (
+            result?.user?.role === "creator" ||
+            result?.user?.role === "admin"
+          ) {
+            window.location.href = "creator.html";
+          } else {
+            window.location.href = "index.html";
+          }
+        } catch (err) {
+          if (err.status === 422 && err.body?.errors) {
+            Object.entries(err.body.errors).forEach(([field, msgs]) => {
+              const el = document.querySelector(`#error-${field}`);
+              if (el) el.textContent = msgs[0];
+            });
+            loginStatus.textContent = "Periksa kembali input form.";
+          } else {
+            loginStatus.textContent =
+              err.message || "Email atau password salah.";
+          }
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.textContent = "Masuk";
+        }
+      });
+    </script>
+  </body>
+</html>

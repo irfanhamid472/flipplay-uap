@@ -1,0 +1,332 @@
+:root {
+  --bg: #0b0d14;
+  --surface: #131826;
+  --surface-2: #1a2134;
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #eef2ff;
+  --muted: #9aa4c2;
+  --accent: #7c5cff;
+  --accent-2: #22d3ee;
+  --danger: #fb7185;
+  --success: #34d399;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(
+      circle at 12% 0%,
+      rgba(124, 92, 255, 0.24),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 88% 8%,
+      rgba(34, 211, 238, 0.14),
+      transparent 38%
+    ),
+    var(--bg);
+  min-height: 100vh;
+}
+
+/* Header & Navigasi */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(14px);
+  background: rgba(11, 13, 20, 0.85);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  background: linear-gradient(90deg, #fff, #b9a8ff, var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+nav a,
+button {
+  border-radius: 10px;
+  padding: 9px 15px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease,
+    filter 0.15s ease;
+}
+
+nav a {
+  color: var(--text);
+  background: var(--surface);
+}
+
+nav a:hover {
+  border-color: rgba(124, 92, 255, 0.65);
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+
+button {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), #5b3df5);
+  border-color: transparent;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#logout-btn,
+#cancel-edit-btn {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+#logout-btn:hover,
+#cancel-edit-btn:hover {
+  color: #fff;
+  border-color: rgba(251, 113, 133, 0.5);
+}
+
+#auth-info,
+#creator-info {
+  width: 100%;
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* Container Utama */
+main {
+  max-width: 1120px;
+  margin: 28px auto;
+  padding: 0 22px 52px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  color: #fff;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+
+/* Grid Katalog & Daftar Media Creator */
+#media-list,
+#creator-media-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+article {
+  background: var(--surface);
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  padding: 14px !important;
+  margin: 0 !important;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+article:hover {
+  transform: translateY(-4px);
+  border-color: rgba(124, 92, 255, 0.55) !important;
+}
+
+article img {
+  width: 100% !important;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  background: var(--surface-2);
+}
+
+article h3 {
+  margin: 12px 0 4px;
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+article p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* Form Umum (Creator Studio & Auth) */
+form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  max-width: 540px;
+  display: grid;
+  gap: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.95rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+input[type="file"] {
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px;
+  border-radius: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.2);
+}
+
+small[id^="error-"],
+div[id^="error-"] {
+  color: var(--danger) !important;
+  display: block;
+  margin-top: 5px;
+  font-size: 0.82rem;
+}
+
+#form-status,
+#list-status {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Center Box Khusus Halaman Login & Register */
+body.auth-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+body.auth-page h1 {
+  margin: 0 0 12px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  text-align: center;
+  background: linear-gradient(90deg, #fff, #b9a8ff, var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.auth-page > a,
+body.auth-page > p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+body.auth-page a {
+  color: var(--accent-2);
+  text-decoration: none;
+}
+
+body.auth-page a:hover {
+  text-decoration: underline;
+}
+
+body.auth-page form {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Pagination */
+#pagination {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}

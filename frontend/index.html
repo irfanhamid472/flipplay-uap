@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlipPlay - Katalog Media</title>
+  </head>
+  <link rel="stylesheet" href="styles.css" />
+  <body>
+    <header>
+      <h1>FlipPlay</h1>
+      <nav>
+        <a href="index.html">Katalog</a>
+        <a id="creator-studio-menu" href="creator.html" style="display: none"
+          >Creator Studio</a
+        >
+        <a id="login-link" href="login.html">Login</a>
+        <a id="register-link" href="register.html">Register</a>
+        <button id="logout-btn" type="button" style="display: none">
+          Logout
+        </button>
+      </nav>
+      <p id="auth-info">Mode tamu (belum login)</p>
+    </header>
+
+    <main>
+      <h2>Katalog Media</h2>
+      <p id="status-message">Memuat data...</p>
+      <div id="media-list"></div>
+      <div id="pagination"></div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
